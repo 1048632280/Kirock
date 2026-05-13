@@ -81,13 +81,14 @@ struct HomeView: View {
                 title: "stats.total",
                 value: viewModel.summary.total,
                 layout: .wide,
-                accent: themeManager.accent
+                accent: themeManager.accent,
+                iconName: "number"
             )
 
             HStack(spacing: 12) {
-                StatsCard(title: "stats.today", value: viewModel.summary.today, layout: .compact, accent: themeManager.accent)
-                StatsCard(title: "stats.week", value: viewModel.summary.week, layout: .compact, accent: themeManager.accent)
-                StatsCard(title: "stats.month", value: viewModel.summary.month, layout: .compact, accent: themeManager.accent)
+                StatsCard(title: "stats.today", value: viewModel.summary.today, layout: .compact, accent: themeManager.accent, iconName: "sun.max")
+                StatsCard(title: "stats.week", value: viewModel.summary.week, layout: .compact, accent: themeManager.accent, iconName: "clock")
+                StatsCard(title: "stats.month", value: viewModel.summary.month, layout: .compact, accent: themeManager.accent, iconName: "calendar")
             }
         }
     }

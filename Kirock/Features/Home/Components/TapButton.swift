@@ -12,7 +12,7 @@ struct TapButton: View {
         Button(action: action) {
             ZStack {
                 Circle()
-                    .fill(fill)
+                    .fill(buttonFill)
                     .frame(width: 224, height: 224)
                     .shadow(
                         color: isDisabled ? Color.black.opacity(0.08) : accent.color.opacity(0.28),
@@ -59,17 +59,15 @@ struct TapButton: View {
         return isDisabled ? "home.completed" : "home.tap"
     }
 
-    private var fill: some ShapeStyle {
+    private var buttonFill: LinearGradient {
         if isDisabled {
-            return AnyShapeStyle(
-                LinearGradient(
-                    colors: [Color.gray.opacity(0.56), Color.gray.opacity(0.38)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
+            return LinearGradient(
+                colors: [Color.gray.opacity(0.56), Color.gray.opacity(0.38)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
             )
         }
 
-        return AnyShapeStyle(accent.gradient)
+        return accent.gradient
     }
 }

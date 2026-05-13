@@ -55,6 +55,58 @@ final class StatisticsService {
         }
     }
 
+    func addRecords(
+        at timestamps: [Date],
+        completion: @escaping (Result<(inserted: Int, skipped: Int), Error>) -> Void
+    ) {
+        persistenceController.container.performBackgroundTask { context in
+            context.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+
+            let normalizedDates = Dictionary(
+                grouping: timestamps.map { self.normalizedToSecond($0) },
+                by: { Int($0.timeIntervalSince1970) }
+            )
+            .compactMap { $0.value.first }
+            .sorted()
+
+            let request = TapRecord.fetchRequest()
+            request.sortDescriptors = []
+
+            do {
+                let existingRecords = try context.fetch(request)
+                var existingSecondKeys = Set(existingRecords.map { Int($0.timestamp.timeIntervalSince1970.rounded(.down)) })
+                var inserted = 0
+                var skipped = 0
+
+                for timestamp in normalizedDates {
+                    let key = Int(timestamp.timeIntervalSince1970.rounded(.down))
+                    if existingSecondKeys.contains(key) {
+                        skipped += 1
+                        continue
+                    }
+
+                    let record = TapRecord(context: context)
+                    record.id = UUID()
+                    record.timestamp = timestamp
+                    existingSecondKeys.insert(key)
+                    inserted += 1
+                }
+
+                if context.hasChanges {
+                    try context.save()
+                }
+
+                DispatchQueue.main.async {
+                    completion(.success((inserted: inserted, skipped: skipped)))
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    completion(.failure(error))
+                }
+            }
+        }
+    }
+
     func summary(completion: @escaping (StatisticsSummary) -> Void) {
         let now = Date()
         let today = calendar.dateInterval(of: .day, for: now)
@@ -116,11 +168,10 @@ final class StatisticsService {
     func delete(recordID: UUID, completion: @escaping (Result<Void, Error>) -> Void) {
         persistenceController.container.performBackgroundTask { context in
             let request = TapRecord.fetchRequest()
-            request.predicate = NSPredicate(format: "id == %@", recordID as CVarArg)
-            request.fetchLimit = 1
+            request.sortDescriptors = []
 
             do {
-                if let record = try context.fetch(request).first {
+                if let record = try context.fetch(request).first(where: { $0.id == recordID }) {
                     context.delete(record)
                     try context.save()
                 }
@@ -138,18 +189,15 @@ final class StatisticsService {
 
     func deleteAll(completion: @escaping (Result<Void, Error>) -> Void) {
         persistenceController.container.performBackgroundTask { context in
-            let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "TapRecord")
-            let deleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
-            deleteRequest.resultType = .resultTypeObjectIDs
+            let request = TapRecord.fetchRequest()
+            request.sortDescriptors = []
 
             do {
-                let result = try context.execute(deleteRequest) as? NSBatchDeleteResult
-                if let objectIDs = result?.result as? [NSManagedObjectID] {
-                    let changes: [AnyHashable: Any] = [NSDeletedObjectsKey: objectIDs]
-                    NSManagedObjectContext.mergeChanges(
-                        fromRemoteContextSave: changes,
-                        into: [self.persistenceController.container.viewContext]
-                    )
+                let records = try context.fetch(request)
+                records.forEach(context.delete)
+
+                if context.hasChanges {
+                    try context.save()
                 }
 
                 DispatchQueue.main.async {
@@ -197,5 +245,9 @@ final class StatisticsService {
             interval.start as NSDate,
             interval.end as NSDate
         )
+    }
+
+    private func normalizedToSecond(_ date: Date) -> Date {
+        Date(timeIntervalSince1970: date.timeIntervalSince1970.rounded(.down))
     }
 }

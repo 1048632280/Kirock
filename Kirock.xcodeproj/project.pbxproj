@@ -39,6 +39,8 @@
 		00000000000000000000011E /* SettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001E /* SettingsSection.swift */; };
 		00000000000000000000011F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001F /* Assets.xcassets */; };
 		000000000000000000000120 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000027 /* Localizable.strings */; };
+		000000000000000000000121 /* ImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000028 /* ImportService.swift */; };
+		000000000000000000000122 /* ImportPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000029 /* ImportPanel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -77,6 +79,8 @@
 		000000000000000000000021 /* Kirock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kirock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		000000000000000000000025 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		000000000000000000000026 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		000000000000000000000028 /* ImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportService.swift; sourceTree = "<group>"; };
+		000000000000000000000029 /* ImportPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportPanel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -187,6 +191,7 @@
 			children = (
 				00000000000000000000000A /* StatisticsService.swift */,
 				00000000000000000000000B /* ExportService.swift */,
+				000000000000000000000028 /* ImportService.swift */,
 				00000000000000000000000C /* HapticService.swift */,
 			);
 			path = Services;
@@ -267,6 +272,7 @@
 				00000000000000000000001A /* ThemePicker.swift */,
 				00000000000000000000001B /* AppearancePicker.swift */,
 				00000000000000000000001C /* ExportPanel.swift */,
+				000000000000000000000029 /* ImportPanel.swift */,
 				00000000000000000000001D /* DangerPanel.swift */,
 				00000000000000000000001E /* SettingsSection.swift */,
 			);
@@ -389,6 +395,8 @@
 				00000000000000000000011A /* ThemePicker.swift in Sources */,
 				00000000000000000000011B /* AppearancePicker.swift in Sources */,
 				00000000000000000000011C /* ExportPanel.swift in Sources */,
+				000000000000000000000121 /* ImportService.swift in Sources */,
+				000000000000000000000122 /* ImportPanel.swift in Sources */,
 				00000000000000000000011D /* DangerPanel.swift in Sources */,
 				00000000000000000000011E /* SettingsSection.swift in Sources */,
 			);

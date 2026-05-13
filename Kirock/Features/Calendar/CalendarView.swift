@@ -46,17 +46,7 @@ struct CalendarView: View {
                 date: viewModel.selectedDate ?? Date(),
                 records: viewModel.selectedRecords,
                 accent: themeManager.accent,
-                onDelete: viewModel.confirmDelete
-            )
-        }
-        .alert(item: $viewModel.recordPendingDeletion) { _ in
-            Alert(
-                title: Text("delete.record.title"),
-                message: Text("delete.record.message"),
-                primaryButton: .destructive(Text("action.delete")) {
-                    viewModel.deletePendingRecord()
-                },
-                secondaryButton: .cancel()
+                onDelete: viewModel.delete
             )
         }
         .onAppear(perform: viewModel.refresh)

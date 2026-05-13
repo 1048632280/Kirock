@@ -6,6 +6,8 @@ struct DetailSheet: View {
     let accent: AppAccent
     let onDelete: (TapRecordItem) -> Void
 
+    @State private var pendingDeletion: TapRecordItem?
+
     private let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.calendar = .kirock
@@ -58,7 +60,7 @@ struct DetailSheet: View {
                                 Spacer()
 
                                 Button {
-                                    onDelete(record)
+                                    pendingDeletion = record
                                 } label: {
                                     Image(systemName: "trash")
                                         .foregroundColor(.red)
@@ -77,5 +79,16 @@ struct DetailSheet: View {
             .navigationBarHidden(true)
         }
         .navigationViewStyle(.stack)
+        .alert(item: $pendingDeletion) { record in
+            Alert(
+                title: Text("delete.record.title"),
+                message: Text("delete.record.message"),
+                primaryButton: .destructive(Text("action.delete")) {
+                    pendingDeletion = nil
+                    onDelete(record)
+                },
+                secondaryButton: .cancel()
+            )
+        }
     }
 }

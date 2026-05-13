@@ -19,6 +19,9 @@
 "profile.theme" = "Theme color";
 "profile.appearance" = "Appearance";
 "profile.export" = "Export data";
+"profile.import" = "Import data";
+"profile.import.select" = "Import from file";
+"profile.importing" = "Importing";
 "profile.danger" = "Danger zone";
 "profile.clear" = "Clear all records";
 "theme.blue" = "Blue";
@@ -37,3 +40,6 @@
 "action.done" = "Done";
 "action.ok" = "OK";
 "error.title" = "Something went wrong";
+"import.success.title" = "Import complete";
+"import.success.message" = "Imported %d records. Skipped %d duplicates.";
+"import.error.empty" = "No readable records were found in this file.";

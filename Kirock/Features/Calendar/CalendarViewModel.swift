@@ -22,7 +22,6 @@ final class CalendarViewModel: ObservableObject {
     @Published var days: [CalendarDay] = []
     @Published var selectedDate: Date?
     @Published var selectedRecords: [TapRecordItem] = []
-    @Published var recordPendingDeletion: TapRecordItem?
     @Published var errorMessage: String?
 
     private let statisticsService: StatisticsService
@@ -87,21 +86,12 @@ final class CalendarViewModel: ObservableObject {
         }
     }
 
-    func confirmDelete(_ record: TapRecordItem) {
-        recordPendingDeletion = record
-    }
-
-    func deletePendingRecord() {
-        guard let record = recordPendingDeletion else {
-            return
-        }
-
+    func delete(_ record: TapRecordItem) {
         statisticsService.delete(recordID: record.id) { [weak self] result in
             guard let self else {
                 return
             }
 
-            self.recordPendingDeletion = nil
             switch result {
             case .success:
                 self.refresh()
