@@ -82,7 +82,7 @@ struct HomeView: View {
                 value: viewModel.summary.total,
                 layout: .wide,
                 accent: themeManager.accent,
-                iconName: "number"
+                iconName: "number.circle"
             )
 
             HStack(spacing: 12) {

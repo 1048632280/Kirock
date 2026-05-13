@@ -24,9 +24,12 @@
 "profile.importing" = "Importing";
 "profile.danger" = "Danger zone";
 "profile.clear" = "Clear all records";
-"theme.blue" = "Blue";
-"theme.green" = "Green";
-"theme.orange" = "Orange";
+"theme.modern" = "Modern";
+"theme.nordic" = "Nordic";
+"theme.chineseClassic" = "Chinese";
+"theme.flat" = "Flat";
+"theme.pixel" = "Pixel";
+"theme.japanese" = "Japanese";
 "appearance.system" = "System";
 "appearance.light" = "Light";
 "appearance.dark" = "Dark";

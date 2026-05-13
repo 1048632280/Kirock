@@ -29,9 +29,12 @@ private struct RootView: View {
         Group {
             if splashViewModel.isFinished {
                 HomeView()
+                    .transition(.opacity.combined(with: .scale(scale: 0.985)))
             } else {
                 SplashView(viewModel: splashViewModel)
+                    .transition(.opacity.combined(with: .scale(scale: 1.015)))
             }
         }
+        .animation(.easeInOut(duration: 0.24), value: splashViewModel.isFinished)
     }
 }

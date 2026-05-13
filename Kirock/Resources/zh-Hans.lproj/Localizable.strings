@@ -24,9 +24,12 @@
 "profile.importing" = "导入中";
 "profile.danger" = "危险操作";
 "profile.clear" = "清空全部记录";
-"theme.blue" = "蓝色";
-"theme.green" = "绿色";
-"theme.orange" = "橙色";
+"theme.modern" = "现代简约";
+"theme.nordic" = "北欧风";
+"theme.chineseClassic" = "古典中国";
+"theme.flat" = "扁平设计";
+"theme.pixel" = "像素风";
+"theme.japanese" = "日式风格";
 "appearance.system" = "跟随系统";
 "appearance.light" = "浅色";
 "appearance.dark" = "深色";

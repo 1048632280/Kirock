@@ -26,7 +26,7 @@ struct StatsCard: View {
             RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .stroke(AppColors.subtleStroke, lineWidth: 1)
         )
-        .shadow(color: Color.black.opacity(0.05), radius: 14, x: 0, y: 8)
+        .shadow(color: accent.color.opacity(accent.shadowOpacity), radius: 14, x: 0, y: 8)
     }
 
     private var wideCard: some View {
@@ -39,9 +39,7 @@ struct StatsCard: View {
                     .foregroundColor(accent.color)
                     .lineLimit(1)
 
-                Text("\(value)")
-                    .font(.system(size: 42, weight: .bold, design: .rounded))
-                    .foregroundColor(AppColors.primaryText)
+                RollingNumberText(value: value, fontSize: 42, color: AppColors.primaryText)
                     .minimumScaleFactor(0.76)
             }
 
@@ -52,7 +50,7 @@ struct StatsCard: View {
                     .fill(accent.color.opacity(0.18))
                     .frame(width: 46, height: 8)
                 Capsule()
-                    .fill(accent.color.opacity(0.32))
+                    .fill(accent.secondaryColor.opacity(0.32))
                     .frame(width: 68, height: 8)
                 Capsule()
                     .fill(accent.color.opacity(0.14))
@@ -64,8 +62,9 @@ struct StatsCard: View {
         .background(
             ZStack(alignment: .topTrailing) {
                 AppColors.groupedBackground
+                accent.cardTint
                 Circle()
-                    .fill(accent.color.opacity(0.12))
+                    .fill(accent.secondaryColor.opacity(0.10))
                     .frame(width: 132, height: 132)
                     .offset(x: 42, y: -58)
             }
@@ -76,9 +75,7 @@ struct StatsCard: View {
         VStack(spacing: 10) {
             iconBadge(size: 34, iconSize: 15)
 
-            Text("\(value)")
-                .font(.system(size: 29, weight: .bold, design: .rounded))
-                .foregroundColor(AppColors.primaryText)
+            RollingNumberText(value: value, fontSize: 29, color: AppColors.primaryText)
                 .minimumScaleFactor(0.74)
                 .lineLimit(1)
 
@@ -90,13 +87,18 @@ struct StatsCard: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: 124)
-        .background(AppColors.groupedBackground)
+        .background(
+            ZStack {
+                AppColors.groupedBackground
+                accent.cardTint
+            }
+        )
     }
 
     private func iconBadge(size: CGFloat, iconSize: CGFloat) -> some View {
         ZStack {
             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(accent.color.opacity(0.14))
+                .fill(accent.color.opacity(0.13))
 
             Image(systemName: iconName)
                 .font(.system(size: iconSize, weight: .bold))

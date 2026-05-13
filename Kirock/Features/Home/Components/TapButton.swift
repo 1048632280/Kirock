@@ -15,15 +15,19 @@ struct TapButton: View {
                     .fill(buttonFill)
                     .frame(width: 224, height: 224)
                     .shadow(
-                        color: isDisabled ? Color.black.opacity(0.08) : accent.color.opacity(0.28),
-                        radius: isDisabled ? 10 : 28,
+                        color: isDisabled ? Color.black.opacity(0.08) : accent.color.opacity(0.16 + accent.shadowOpacity),
+                        radius: isDisabled ? 10 : 26,
                         x: 0,
                         y: isDisabled ? 7 : 18
                     )
 
                 Circle()
-                    .stroke(Color.white.opacity(isDisabled ? 0.18 : 0.34), lineWidth: 1.5)
+                    .stroke(Color.white.opacity(isDisabled ? 0.18 : 0.38), lineWidth: 1.5)
                     .frame(width: 194, height: 194)
+
+                Circle()
+                    .stroke(accent.secondaryColor.opacity(isDisabled ? 0.0 : 0.28), lineWidth: 7)
+                    .frame(width: 176, height: 176)
 
                 VStack(spacing: 10) {
                     Image(systemName: isDisabled ? "checkmark" : "hand.tap")
